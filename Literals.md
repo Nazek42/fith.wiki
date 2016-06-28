@@ -94,3 +94,11 @@ Lists are stacks in themselves, so you can do something like this:
     [ 3 1 4 / ]
 
 The resulting list will contain 3 and 0.25.
+
+With this in mind, it's easy to nest lists:
+
+    [ 1 2 3 [ 4 5 6 ] ]
+
+This can be taken as far as you like:
+
+    [ 1 2 [ "foo" [ 7.22 8.63 [ 3.14 1.414 105 ] ] ] 42 ]
