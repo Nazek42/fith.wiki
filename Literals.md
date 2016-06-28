@@ -102,3 +102,21 @@ With this in mind, it's easy to nest lists:
 This can be taken as far as you like:
 
     [ 1 2 [ "foo" [ 7.22 8.63 [ 3.14 1.414 105 ] ] ] 42 ]
+
+### Anonymous Functions
+
+If you come from a Forth or Factor background, you might know these as "quotations."
+If you're more familiar with functional programming, they might be better known as "lambdas."
+In Fith, they are formally called "anonymous functions,"
+but they're referred to colloquially as "lambdas" or "blocks".
+What they are are little inline bits of code, to be executed later.
+Here's a lambda that squares its argument:
+
+    { 2 pow }
+
+As you can see, lambdas are enclosed in `{` and `}`.
+When this function is run,
+it pushes 2 onto the stack
+and then invokes the `pow` word.
+It assumes that a number will be on top of the stack.
+For more on the semantics of lambdas, see [[Functions]].
