@@ -7,7 +7,7 @@ the difference is in how they are created and invoked.
 ### Defining a Named Function
 
 To demonstrate, here's a named function that adds one to its argument:
-```forth
+```factor
 : increment ( x -- x+1 ) 1 + ;
 ```
 That's a lot of strange-looking syntax. Let's break it down.
@@ -28,7 +28,7 @@ It takes the form:
 ```
 where `before` and `after` are sequences of words representing the top few places on the stack.
 For example, here's the stack effect of `swap`, which swaps the top two values on the stack:
-```forth
+```factor
 ( x y -- y x )
 ```
 Note that by convention, the right end of each stack diagram represents the top.
@@ -51,17 +51,17 @@ You begin a block with `{` and end it with `}`.
 There are no explicitly written stack effects for anonymous functions.
 With that in mind, here's a version of the `increment` function from earlier,
 implemented anonymously:
-```forth
+```factor
 { 1 + }
 ```
 After these words are executed, the top of the stack will be a function object.
 You can run function objects with the `~` word.
 So
-```forth
+```factor
 3 { 1 + } ~
 ```
 is the same as 
-```forth
+```factor
 3 1 +
 ```
 
@@ -70,7 +70,7 @@ is the same as
 There's one case we haven't really covered.
 What if you want to be able to call an anonymous function like a named function?
 In other words, to be able to do this:
-```forth
+```factor
 { 1 + } ???
 ## ...
 3 increment
@@ -80,7 +80,7 @@ Fith has a word for that: the `::` word.
 It works like a regular variable assignment `->`,
 but it calls the object it refers to instead of pushing it to the stack.
 So you can do what we did above:
-```forth
+```factor
 { 1 + } :: increment
 ## ...
 3 increment
@@ -96,7 +96,7 @@ def mul_plus_one(a, b):
     return (a * b) + 1
 ```
 Whereas in Fith, such a function would be idiomatically defined as:
-```forth
+```factor
 : mul_plus_one ( a b -- a*b+1 ) * 1 + ;
 ```
 The only mention of arguments is in the stack effect.
@@ -105,3 +105,25 @@ instead defining functions only in terms of other functions.
 If you want to learn more about this kind of thing, the
 [Haskell wiki](https://wiki.haskell.org/Pointfree)
 has some interesting information.
+
+In Fith, it is idiomatic to write pointfree functions.
+In Python, you'd implement the GCD function something like this:
+```python
+def gcd(a, b):
+    while b:
+        a, b = b, a % b
+    return abs(a)
+```
+Note that it's full of variable references.
+This is Python's way, and that's okay. It works for Python.
+But if we try to replicate that in Fith, it's ugly and confusing:
+```factor
+: gcd ( a b -- gcd ) -> b -> a { b } { a b mod b -> a -> b } while a abs ;
+```
+Eugh. The body of that while loop is frightening.
+Here's what an idiomatic GCD function looks like:
+```factor
+: gcd ( a b -- gcd ) { dup } { tuck mod } while drop abs ;
+```
+Not a single variable needed, and yet it makes *more* sense;
+it's also more concise.
